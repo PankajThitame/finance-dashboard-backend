@@ -25,14 +25,20 @@ public class DashboardServiceImpl implements DashboardService {
     private final FinancialRecordRepository recordRepository;
     private final UserRepository userRepository;
 
+    /**
+     * Data Ownership: Logic to decide whether to filter data by userId.
+     * Admin sees everything (null filter), others see only their own data.
+     */
     private Long determineUserIdFilter(String userEmail) {
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
-        // Only Admin sees data from all users. Viewer and Analyst see only their own
-        // data.
         return (user.getRole() == Role.ADMIN) ? null : user.getId();
     }
 
+    /**
+     * Aggregates all financial data for the dashboard summary.
+     * Uses optimized repository queries to fetch sums and groupings.
+     */
     @Override
     public DashboardSummaryResponse getSummary(String userEmail, int year) {
         Long userId = determineUserIdFilter(userEmail);

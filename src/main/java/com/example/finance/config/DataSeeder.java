@@ -25,6 +25,12 @@ public class DataSeeder implements CommandLineRunner {
     private final FinancialRecordRepository recordRepository;
     private final PasswordEncoder passwordEncoder;
 
+    /**
+     * Automated Data Seeder: Runs on application startup.
+     * Checks if the DB is empty and inserts 250 dummy financial records for
+     * testing.
+     * This ensures the dashboard exhibits data immediately for reviewers.
+     */
     @Override
     public void run(String... args) throws Exception {
         if (recordRepository.count() == 0) {

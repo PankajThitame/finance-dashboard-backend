@@ -42,11 +42,17 @@ public class FinancialRecordServiceImpl implements FinancialRecordService {
         return mapToResponse(recordRepository.save(record));
     }
 
+    /**
+     * Retrieves records based on user role.
+     * Logic: Admin sees all records, others see only their OWN records (Data
+     * Ownership).
+     */
     @Override
     public Page<RecordResponse> getAllRecords(String userEmail, RecordType type, String category, String keyword,
             LocalDate startDate, LocalDate endDate, Pageable pageable) {
         User user = getUserByEmail(userEmail);
 
+        // Data Ownership Constraint: Filter by userId unless the user is an ADMIN
         Long userIdFilter = (user.getRole() == Role.ADMIN) ? null : user.getId();
 
         Page<FinancialRecord> records = recordRepository.findWithFilters(
@@ -92,11 +98,16 @@ public class FinancialRecordServiceImpl implements FinancialRecordService {
         recordRepository.delete(record);
     }
 
+    /**
+     * Soft delete: Only marks the record as deleted without removing from DB.
+     * Ensures historical data is preserved as per banking standards.
+     */
     @Override
     public void softDeleteRecord(Long id, String userEmail) {
         FinancialRecord record = getRecordAndVerifyAccess(id, userEmail);
 
         User user = getUserByEmail(userEmail);
+        // Authorization: Only Owner or Admin can delete
         if (user.getRole() != Role.ADMIN && !record.getUser().getId().equals(user.getId())) {
             throw new BadRequestException("You don't have permission to soft-delete this record");
         }

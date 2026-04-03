@@ -15,6 +15,12 @@ import java.util.List;
 @Repository
 public interface FinancialRecordRepository extends JpaRepository<FinancialRecord, Long> {
 
+        /**
+         * Master query for filtering financial records.
+         * Handles optional filters like userId (for data ownership), type, category,
+         * keyword, and date range.
+         * Implementation uses JPQL with COALESCE/NULL checks for maximum flexibility.
+         */
         @Query("SELECT r FROM FinancialRecord r WHERE r.deleted = false " +
                         "AND (:userId IS NULL OR r.user.id = :userId) " +
                         "AND (:type IS NULL OR r.type = :type) " +

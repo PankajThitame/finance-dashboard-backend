@@ -35,6 +35,10 @@ public class AuthServiceImpl implements AuthService {
     private final UserDetailsService userDetailsService;
     private final RefreshTokenService refreshTokenService;
 
+    /**
+     * Registers a new user and hashes their password for security.
+     * Default status is set to ACTIVE.
+     */
     @Override
     public UserResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -60,6 +64,9 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    /**
+     * Authenticates user and returns both Access JWT and Refresh Token.
+     */
     @Override
     public AuthResponse login(LoginRequest request) {
         authenticationManager.authenticate(
