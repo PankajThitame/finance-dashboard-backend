@@ -16,6 +16,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Service implementation for managing users and their roles/status.
+ * Accessible only by ADMINs via the UserController.
+ */
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -73,6 +77,9 @@ public class UserServiceImpl implements UserService {
         userRepository.delete(user);
     }
 
+    /**
+     * Updates a user's role (VIEWER, ANALYST, ADMIN).
+     */
     @Override
     public UserResponse assignRole(Long id, Role role) {
         User user = userRepository.findById(id)

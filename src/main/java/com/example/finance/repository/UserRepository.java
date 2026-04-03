@@ -6,9 +6,15 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+/**
+ * Repository for User entity.
+ */
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
+
+    // Used for authentication and duplicate checks
     Optional<User> findByEmail(String email);
 
-    boolean existsByEmail(String email);
+    // Used during registration to prevent duplicate accounts
+    Boolean existsByEmail(String email);
 }

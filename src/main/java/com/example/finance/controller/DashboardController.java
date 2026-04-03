@@ -18,6 +18,10 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Controller for dashboard analytics and financial trends.
+ * Accessible to ANALYST and ADMIN roles.
+ */
 @RestController
 @RequestMapping("/api/dashboard")
 @RequiredArgsConstructor
@@ -27,6 +31,10 @@ public class DashboardController {
 
     private final DashboardService dashboardService;
 
+    /**
+     * Returns a full summary: Income vs Expense, Category breakdown, and Monthly
+     * trends.
+     */
     @Operation(summary = "Get Full Dashboard Summary")
     @GetMapping("/summary")
     public ResponseEntity<DashboardSummaryResponse> getSummary(

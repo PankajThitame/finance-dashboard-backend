@@ -8,6 +8,10 @@ import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
+/**
+ * Represents a long-lived token used to generate new Access JWTs.
+ * Linked to a specific User for session rotation.
+ */
 @Entity
 @Table(name = "refresh_tokens")
 @Data
@@ -20,13 +24,16 @@ public class RefreshToken {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // The user this refresh token belongs to
     @OneToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     private User user;
 
+    // Actual random UUID string representing the token
     @Column(nullable = false, unique = true)
     private String token;
 
+    // Time after which the token is invalid
     @Column(nullable = false)
     private Instant expiryDate;
 }

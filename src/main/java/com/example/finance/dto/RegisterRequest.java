@@ -7,6 +7,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+/**
+ * Data Transfer Object for user registration.
+ */
 @Data
 public class RegisterRequest {
 
@@ -21,6 +24,7 @@ public class RegisterRequest {
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
 
+    // The initial role to assign to the user (VIEWER, ANALYST, ADMIN)
     @NotNull(message = "Role is required (VIEWER, ANALYST, ADMIN)")
     private Role role;
 }

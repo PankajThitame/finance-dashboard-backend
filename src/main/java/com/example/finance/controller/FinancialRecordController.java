@@ -18,6 +18,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 
+/**
+ * Controller for managing financial records (Income/Expenses).
+ * Enforces Role-Based Access Control (RBAC) and Data Ownership.
+ */
 @RestController
 @RequestMapping("/api/records")
 @RequiredArgsConstructor
@@ -35,6 +39,10 @@ public class FinancialRecordController {
         return new ResponseEntity<>(recordService.createRecord(request, authentication.getName()), HttpStatus.CREATED);
     }
 
+    /**
+     * Fetches a paginated list of records.
+     * Filtering: type, category, date range, or owner (implicit).
+     */
     @Operation(summary = "Get all records with pagination and filtering")
     @GetMapping
     @PreAuthorize("hasAnyAuthority('VIEWER', 'ANALYST', 'ADMIN')")

@@ -1,8 +1,6 @@
 package com.example.finance.service.impl;
 
 import com.example.finance.dto.DashboardSummaryResponse;
-import com.example.finance.dto.RecordResponse;
-import com.example.finance.entity.FinancialRecord;
 import com.example.finance.entity.RecordType;
 import com.example.finance.entity.Role;
 import com.example.finance.entity.User;

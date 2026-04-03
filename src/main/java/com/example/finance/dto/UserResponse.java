@@ -5,6 +5,9 @@ import com.example.finance.entity.UserStatus;
 import lombok.Builder;
 import lombok.Data;
 
+/**
+ * Data Transfer Object for returning user information.
+ */
 @Data
 @Builder
 public class UserResponse {

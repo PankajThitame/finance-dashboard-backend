@@ -6,6 +6,9 @@ import lombok.Data;
 
 import java.time.LocalDate;
 
+/**
+ * Data Transfer Object for returning a financial record.
+ */
 @Data
 @Builder
 public class RecordResponse {

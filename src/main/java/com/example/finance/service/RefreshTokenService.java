@@ -13,20 +13,32 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Service for managing the lifecycle of Refresh Tokens.
+ * Handles creation, validation, and expiration of long-lived session tokens.
+ */
 @Service
 @RequiredArgsConstructor
 public class RefreshTokenService {
 
+    // Default duration: 7 days
     @Value("${app.jwt.refreshExpirationMs:604800000}")
     private Long refreshTokenDurationMs;
 
     private final RefreshTokenRepository refreshTokenRepository;
     private final UserRepository userRepository;
 
+    /**
+     * Finds a token in the database by its UUID string.
+     */
     public Optional<RefreshToken> findByToken(String token) {
         return refreshTokenRepository.findByToken(token);
     }
 
+    /**
+     * Creates a new Refresh Token for a user.
+     * Deletes any existing token for that user to ensure single-session per user.
+     */
     public RefreshToken createRefreshToken(Long userId) {
         User user = userRepository.findById(userId).orElseThrow();
 

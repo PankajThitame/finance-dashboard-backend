@@ -13,13 +13,17 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Interceptor that enforces API rate limiting using the Bucket4j library.
+ * Prevents DDoS and brute-force attacks by limiting requests per IP address.
+ */
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
 
     // Store buckets per IP address
     private final Map<String, Bucket> cache = new ConcurrentHashMap<>();
 
-    // Create a bucket: 50 requests per minute per IP
+    // Create a bucket: 50 requests per minute per IP to protect the API
     private Bucket createNewBucket() {
         Bandwidth limit = Bandwidth.classic(50, Refill.greedy(50, Duration.ofMinutes(1)));
         return Bucket.builder().addLimit(limit).build();

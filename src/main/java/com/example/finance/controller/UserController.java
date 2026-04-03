@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller for Administrative user management tasks.
+ * Includes user creation, role assignment, and status updates.
+ */
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor

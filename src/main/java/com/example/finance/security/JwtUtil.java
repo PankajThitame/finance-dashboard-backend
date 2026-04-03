@@ -15,15 +15,24 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * Utility class for managing JSON Web Tokens (JWT).
+ * Handles token generation, extraction of claims, and validation.
+ */
 @Component
 public class JwtUtil {
 
+    // Secret key for signing (HMAC SHA-256)
     @Value("${app.jwt.secret}")
     private String jwtSecret;
 
+    // Token validity period
     @Value("${app.jwt.expiration-ms}")
     private int jwtExpirationMs;
 
+    /**
+     * Extracts the username (subject) from the token.
+     */
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
@@ -49,9 +58,13 @@ public class JwtUtil {
         return extractExpiration(token).before(new Date());
     }
 
+    /**
+     * Generates a new Access Token for the given user.
+     * Includes user roles in the claims for client-side use.
+     */
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
-        // Add roles to claims if needed
+        // Add roles to claims to allow frontend to handle RBAC easily
         claims.put("role", userDetails.getAuthorities().iterator().next().getAuthority());
         return createToken(claims, userDetails.getUsername());
     }
@@ -66,6 +79,9 @@ public class JwtUtil {
                 .compact();
     }
 
+    /**
+     * Validates if the token belongs to the user and is not expired.
+     */
     public Boolean validateToken(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
