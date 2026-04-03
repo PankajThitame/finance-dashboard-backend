@@ -11,9 +11,10 @@ A clean and well-structured backend system designed to demonstrate backend archi
 * Register, login, and manage users
 * Assign roles: VIEWER, ANALYST, ADMIN
 
-### 2. Authentication & Security
+### 2. Authentication & Security (JWT + Refresh Tokens)
 
-* Stateless authentication using JWT (Access Token)
+* Stateless authentication using **JWT Access Tokens**
+* **Refresh Token Rotation** for secure session persistence
 * Secure API access using Spring Security
 * Role-based authorization enforced at API level
 
@@ -47,7 +48,12 @@ Real-time aggregated insights:
 
 (All values are dynamically calculated using database queries)
 
-### 7. API Documentation
+### 7. API Protection & Performance
+
+* **Rate Limiting**: Built-in protection using Bucket4j (50 requests/min per IP)
+* **Data Seeding**: Automatic population of 250 realistic transactions on startup
+
+### 8. API Documentation
 
 * Swagger UI for testing and exploring APIs
 
@@ -63,12 +69,12 @@ Real-time aggregated insights:
 
 ---
 
-## � Authentication Flow
+## 🔐 Authentication Flow
 
 1. User logs in using email and password
-2. Server generates a JWT access token
-3. Client sends token in Authorization header
-4. Backend validates token using a filter
+2. Server generates a **JWT Access Token** and a **Refresh Token**
+3. Client sends Access Token in Authorization header
+4. Client can use Refresh Token to get a new Access Token without re-logging
 5. Access is granted based on user role
 
 ---
@@ -81,6 +87,7 @@ Real-time aggregated insights:
 * Spring Data JPA (Hibernate)
 * MySQL
 * jjwt
+* Bucket4j (Rate Limiting)
 * Springdoc OpenAPI (Swagger)
 * Maven
 * Lombok
@@ -133,23 +140,25 @@ http://localhost:8080
 
 ## 📌 Key Endpoints
 
-| Category  | Endpoint                   | Description               |
-| --------- | -------------------------- | ------------------------- |
-| Auth      | POST /api/auth/login       | Login and receive JWT     |
-| Records   | GET /api/records           | List records with filters |
-| Dashboard | GET /api/dashboard/summary | Get analytics             |
-| Users     | GET /api/users             | Admin only                |
+| Category  | Endpoint                   | Description                       |
+| --------- | -------------------------- | --------------------------------- |
+| Auth      | POST /api/auth/login       | Login and receive Access + Refresh|
+| Auth      | POST /api/auth/refresh     | Generate new token using Refresh  |
+| Records   | GET /api/records           | List records with filters         |
+| Dashboard | GET /api/dashboard/summary | Get analytics                     |
+| Users     | GET /api/users             | Admin only                        |
 
 ---
 
 ## ✅ Testing
 
-Basic unit tests implemented using JUnit and Mockito covering:
+Comprehensive unit tests implemented using JUnit and Mockito covering:
 
-* Authentication logic
+* Authentication & Refresh Token logic
 * Role-based access
 * Record operations
 * Dashboard calculations
+* Security & Validation (@WebMvcTest)
 
 Run tests:
 
@@ -159,12 +168,11 @@ mvn test
 
 ---
 
-## � Future Improvements
+## 🔮 Future Improvements
 
-* Refresh token support for long sessions
-* Rate limiting for API protection
 * More comprehensive test coverage
 * Docker-based deployment
+* Integration with ELK stack for monitoring
 
 ---
 
